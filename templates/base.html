@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Регистрация и авторизация{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin-top: 0.75rem; }
+    input[type="email"], input[type="password"] { width: 100%; padding: 0.5rem; box-sizing: border-box; }
+    button { margin-top: 1rem; padding: 0.5rem 1rem; cursor: pointer; }
+    .flash { padding: 0.5rem; margin: 0.5rem 0; border-radius: 4px; }
+    .flash.error { background: #ffe0e0; }
+    .flash.success { background: #e0ffe8; }
+    .flash.warning { background: #fff8e0; }
+    .flash.info { background: #e8f0ff; }
+    nav { margin-bottom: 1rem; }
+    nav a { margin-right: 1rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('index') }}">Главная</a>
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('profile') }}">Профиль</a>
+      <form action="{{ url_for('logout') }}" method="post" style="display:inline;">
+        <button type="submit">Выход</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('register') }}">Регистрация</a>
+      <a href="{{ url_for('login') }}">Вход</a>
+    {% endif %}
+  </nav>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block body %}{% endblock %}
+</body>
+</html>
